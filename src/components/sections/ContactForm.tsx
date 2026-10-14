@@ -5,11 +5,19 @@ import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react
 import { privacy } from "@/content/privacy";
 import { profile } from "@/content/profile";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { useHCaptcha } from "@/hooks/useHCaptcha";
 import { cn } from "@/lib/utils";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-const SIMULATE = process.env.NODE_ENV === "development" && !ACCESS_KEY;
+const IS_DEV = process.env.NODE_ENV === "development";
+const SIMULATE = IS_DEV && !ACCESS_KEY;
+
+// hCaptcha no admite localhost: en desarrollo se usa su clave de prueba oficial, que valida sin preguntar.
+// En producción, la clave pública compartida que Web3Forms indica para su plan gratuito.
+const HCAPTCHA_SITEKEY = IS_DEV
+  ? "10000000-ffff-ffff-ffff-000000000001"
+  : "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 
 const LIMITS = { name: 100, email: 254, message: 5000 } as const;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,7 +40,7 @@ function validate(values: Values): Errors {
   return errors;
 }
 
-async function send(values: Values): Promise<void> {
+async function send(values: Values, captchaToken: string): Promise<void> {
   if (SIMULATE) {
     await new Promise((resolve) => setTimeout(resolve, 1200));
     if (values.message.includes("#error")) throw new Error("Simulated error");
@@ -50,6 +58,7 @@ async function send(values: Values): Promise<void> {
       name: values.name.trim(),
       email: values.email.trim(),
       message: values.message.trim(),
+      "h-captcha-response": captchaToken,
     }),
   });
   const result: unknown = await response.json().catch(() => null);
@@ -68,16 +77,26 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const honeypotRef = useRef<HTMLInputElement>(null);
   const fieldRefs = useRef<Partial<Record<Field, HTMLInputElement | HTMLTextAreaElement | null>>>({});
+  const {
+    containerRef: captchaRef,
+    token: captchaToken,
+    status: captchaStatus,
+    reset: resetCaptcha,
+    retry: retryCaptcha,
+  } = useHCaptcha(values.consent, HCAPTCHA_SITEKEY);
 
   const fieldId = (field: Field) => `${id}-${field}`;
   const errorId = (field: Field) => `${id}-${field}-error`;
+  const captchaErrorId = `${id}-captcha-error`;
   const sending = status === "sending";
+  const captchaMissing = submitted && values.consent && !captchaToken;
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type } = event.target;
     const checked = type === "checkbox" && (event.target as HTMLInputElement).checked;
     const next = { ...values, [name]: type === "checkbox" ? checked : value };
     setValues(next);
+    if (name === "consent" && !checked) resetCaptcha();
     if (submitted) setErrors(validate(next));
     if (status === "success" || status === "error") setStatus("idle");
   };
@@ -94,8 +113,13 @@ export function ContactForm() {
       fieldRefs.current[firstInvalid]?.focus();
       return;
     }
+    if (!captchaToken) {
+      captchaRef.current?.querySelector("iframe")?.focus();
+      return;
+    }
 
     if (honeypotRef.current?.checked) {
+      resetCaptcha();
       setValues(EMPTY);
       setSubmitted(false);
       setStatus("success");
@@ -104,12 +128,14 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      await send(values);
+      await send(values, captchaToken);
       setValues(EMPTY);
       setSubmitted(false);
       setStatus("success");
     } catch {
       setStatus("error");
+    } finally {
+      resetCaptcha();
     }
   };
 
@@ -126,8 +152,9 @@ export function ContactForm() {
     <form noValidate onSubmit={handleSubmit} className="max-w-prose">
       {SIMULATE && (
         <p className="mb-6 rounded-md border border-dashed border-route px-3 py-2 font-mono text-xs leading-relaxed text-muted">
-          Modo prueba (solo con npm run dev y sin clave): el envío se simula y no sale nada. Escribe
-          #error en el mensaje para probar el estado de error.
+          Modo prueba (solo con npm run dev y sin clave): el envío se simula y no sale nada, y
+          hCaptcha usa su clave de prueba, que valida sin preguntar. Escribe #error en el mensaje
+          para probar el estado de error.
         </p>
       )}
 
@@ -245,11 +272,34 @@ export function ContactForm() {
             He leído y acepto la{" "}
             <Link href="/privacidad" className="text-accent-text underline underline-offset-4">
               política de privacidad
-            </Link>
-            .
+            </Link>{" "}
+            y que se cargue hCaptcha para comprobar que no soy un robot.
           </label>
         </div>
         {fieldError("consent")}
+      </div>
+
+      <div hidden={!values.consent} className="mt-4">
+        <div ref={captchaRef} />
+        <div role="status" aria-live="polite" className="text-sm text-muted">
+          {captchaStatus === "loading" && <p className="mt-2">Cargando la verificación de hCaptcha…</p>}
+        </div>
+        {captchaStatus === "load-error" && (
+          <p className="mt-2 text-sm text-error">
+            No se ha podido cargar hCaptcha. Revisa la conexión o si algún bloqueador lo impide.{" "}
+            <button type="button" onClick={retryCaptcha} className="underline underline-offset-4">
+              Reintentar
+            </button>
+          </p>
+        )}
+        {captchaStatus === "challenge-error" && (
+          <p className="mt-2 text-sm text-error">La verificación ha fallado. Vuelve a intentarlo.</p>
+        )}
+        {captchaMissing && (
+          <p id={captchaErrorId} className="mt-1.5 text-sm text-error">
+            Completa la verificación de hCaptcha para poder enviar el mensaje.
+          </p>
+        )}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
