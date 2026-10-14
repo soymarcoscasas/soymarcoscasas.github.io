@@ -53,14 +53,14 @@ export const proactrip: Project = {
   },
   images: [
     {
-      src: "/images/proactrip/home.jpg",
+      src: "/images/proactrip/home.webp",
       alt: "Página de inicio de ProacTrip con un destino destacado a pantalla completa y tarjetas de otros destinos.",
       width: 1600,
       height: 819,
       thumb: { src: "/images/proactrip/miniaturas/home.webp", alt: "", width: 480, height: 245 },
     },
     {
-      src: "/images/proactrip/hoteles.jpg",
+      src: "/images/proactrip/hoteles.webp",
       alt: "Búsqueda de hoteles en ProacTrip: lista de alojamientos con filtros y un mapa con los precios.",
       width: 1600,
       height: 823,
@@ -81,7 +81,7 @@ export const proactrip: Project = {
       thumb: { src: "/images/proactrip/miniaturas/detalle-vuelo.webp", alt: "", width: 480, height: 245 },
     },
     {
-      src: "/images/proactrip/login.jpg",
+      src: "/images/proactrip/login.webp",
       alt: "Pantalla de inicio de sesión de ProacTrip.",
       width: 1600,
       height: 818,
