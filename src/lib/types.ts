@@ -93,6 +93,11 @@ export interface Education {
   period: Period;
 }
 
+export interface FreelanceContent {
+  intro: string;
+  services: string[];
+}
+
 export interface EducationData {
   studies: Education[];
   languages: string[];
