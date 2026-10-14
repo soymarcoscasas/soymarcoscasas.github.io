@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
 import { Spotlight } from "@/components/ui/Spotlight";
+import { siteDescription, siteTitle, siteUrl, socialMetadata, themeColors } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +16,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} · Desarrollador web`,
-  description: profile.tagline,
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: `%s · ${profile.name}` },
+  description: siteDescription,
+  authors: [{ name: profile.name, url: profile.github }],
+  ...socialMetadata("/", siteTitle, siteDescription),
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

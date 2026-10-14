@@ -4,10 +4,15 @@ import { ArrowLeft } from "lucide-react";
 import { privacy } from "@/content/privacy";
 import { profile } from "@/content/profile";
 import { Footer } from "@/components/layout/Footer";
+import { socialMetadata } from "@/lib/site";
+
+const title = "Política de privacidad";
+const description = `Cómo trata ${profile.name} los datos del formulario de contacto de esta web.`;
 
 export const metadata: Metadata = {
-  title: `Política de privacidad · ${profile.name}`,
-  description: `Cómo trata ${profile.name} los datos del formulario de contacto de esta web.`,
+  title,
+  description,
+  ...socialMetadata("/privacidad/", `${title} · ${profile.name}`, description),
 };
 
 const PENDING = /(\[CONFIRMAR[^\]]*\])/;
