@@ -21,3 +21,15 @@ El formulario envía los mensajes con [Web3Forms](https://web3forms.com). La cla
 3. Reinicia `npm run dev`.
 
 Sin clave, `npm run dev` simula el envío (aparece un aviso de «Modo prueba») y un build de producción muestra un error al enviar, sin hacer ninguna petición. La clave se incluye en el JavaScript público al compilar; Web3Forms la considera pública.
+
+## Imágenes
+
+Los originales están en `assets/originales/proactrip/` (no se publican). Las versiones de la web se generan con:
+
+```bash
+npm run images            # WebP de 1600 px, miniaturas de 480 px y logo en public/images/proactrip/
+npm run build && npm run og   # imagen para compartir public/images/og.png (1200x630, modo oscuro)
+```
+
+- `images` usa `sharp`, que ya instala Next.js: no hay que añadir nada.
+- `og` necesita Google Chrome instalado (o su ruta en la variable `CHROME_PATH`) y Node.js 22.18 o superior. Toma el nombre, el titular y la frase de `src/content/profile.ts`, así que conviene volver a ejecutarlo si cambian.
