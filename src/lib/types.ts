@@ -10,6 +10,10 @@ export interface ImageAsset {
   height: number;
 }
 
+export interface Screenshot extends ImageAsset {
+  thumb: ImageAsset;
+}
+
 export interface Profile {
   name: string;
   headline: string;
@@ -69,7 +73,7 @@ export interface Project {
   };
   features: ProjectFeature[];
   logo: ImageAsset;
-  images: ImageAsset[];
+  images: Screenshot[];
 }
 
 export interface Period {

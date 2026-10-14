@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { ImageAsset } from "@/lib/types";
+import type { Screenshot } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function ProjectGallery({ images }: { images: ImageAsset[] }) {
+export function ProjectGallery({ images }: { images: Screenshot[] }) {
   const [selected, setSelected] = useState(0);
   const main = images[selected];
 
@@ -42,10 +42,10 @@ export function ProjectGallery({ images }: { images: ImageAsset[] }) {
               )}
             >
               <Image
-                src={image.src}
-                alt=""
-                width={image.width}
-                height={image.height}
+                src={image.thumb.src}
+                alt={image.thumb.alt}
+                width={image.thumb.width}
+                height={image.thumb.height}
                 className="aspect-video w-full object-cover object-top"
               />
             </button>
