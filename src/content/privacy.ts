@@ -7,7 +7,7 @@ export const privacy: Privacy = {
     { label: "Legitimación", text: "Tu consentimiento, al marcar la casilla." },
     {
       label: "Destinatarios",
-      text: "Web3Forms, el servicio que me reenvía el formulario por correo, con servidores en Estados Unidos.",
+      text: "Web3Forms (Web3Creative, India), el servicio que me reenvía el formulario por correo, y los proveedores que usa, algunos fuera de la Unión Europea.",
     },
     {
       label: "Derechos",
@@ -27,7 +27,7 @@ export const privacy: Privacy = {
       title: "Qué datos se recogen",
       paragraphs: [
         "Solo los que escribes en el formulario de contacto: nombre, correo electrónico y mensaje.",
-        "Al enviarlo, Web3Forms recibe además datos técnicos de la conexión, como la dirección IP. Según su documentación, sus registros del servidor pueden contener datos personales y se borran periódicamente, cada dos meses.",
+        "Al enviarlo, Web3Forms recibe además datos técnicos de la conexión, como la dirección IP y el tipo de navegador. Según su política de privacidad, sus registros del servidor se borran periódicamente, y para filtrar el spam envía tu dirección IP y tu correo a CleanTalk y Akismet.",
       ],
     },
     {
@@ -44,20 +44,22 @@ export const privacy: Privacy = {
       title: "Cuánto tiempo se conservan",
       paragraphs: [
         "Los mensajes llegan a mi correo y los conservo [CONFIRMAR: plazo de conservación].",
-        "Según su documentación, Web3Forms no guarda los envíos. [CONFIRMAR: comprobar en el panel de Web3Forms si el plan gratuito guarda un historial de envíos y durante cuánto tiempo.]",
+        "Según su política de privacidad y su contrato de tratamiento de datos (ambos del 13 de julio de 2026), Web3Forms conserva los envíos un máximo de tres años, salvo que el plan aplique un plazo menor, y lo que se ve en su panel depende del plan. [CONFIRMAR: comprobar en el panel de Web3Forms si el plan gratuito guarda un historial de envíos y durante cuánto tiempo.]",
       ],
     },
     {
       title: "Destinatarios y transferencias internacionales",
       paragraphs: [
-        "Web3Forms [CONFIRMAR: nombre legal de la empresa] recibe el mensaje y lo reenvía a mi correo. Según su documentación, sus servidores están en Estados Unidos (región US-East), por lo que hay una transferencia internacional de datos. [CONFIRMAR: garantía que aplica Web3Forms a esa transferencia.]",
-        "Mi correo de destino es una cuenta de Gmail, un servicio de Google. [CONFIRMAR: cómo describir esta transferencia.]",
+        "Web3Forms es un servicio de Web3Creative, que opera desde la India. Recibe tu mensaje y lo reenvía a mi correo como encargado del tratamiento, según su contrato de tratamiento de datos.",
+        "Para ello usa estos proveedores: Amazon Web Services (alojamiento, base de datos y envío de correo, en las regiones que configura), Cloudflare (red de distribución global), Hetzner (Alemania y Finlandia), CleanTalk y Akismet (filtro de spam, Estados Unidos y global) y Microsoft Clarity (análisis de uso de su panel, Estados Unidos y global).",
+        "Las transferencias de datos desde el Espacio Económico Europeo se hacen con las cláusulas contractuales tipo de la Comisión Europea (Decisión (UE) 2021/914), incluidas en ese contrato.",
+        "Mi correo de destino es una cuenta de Gmail. Según la política de privacidad de Google, el responsable de los datos de sus servicios para los usuarios del Espacio Económico Europeo es Google Ireland Limited. Para las transferencias fuera del Espacio Económico Europeo, Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU. y usa cláusulas contractuales tipo cuando no hay otra garantía aplicable. [CONFIRMAR: si basta con esta descripción del uso de Gmail.]",
       ],
     },
     {
       title: "Alojamiento de la web",
       paragraphs: [
-        "Esta web está alojada en GitHub Pages, un servicio de GitHub. [CONFIRMAR: qué datos de los visitantes registra GitHub Pages, según la declaración de privacidad de GitHub.]",
+        "Esta web está alojada en GitHub Pages, un servicio de GitHub. Según la documentación de GitHub, cuando alguien visita un sitio de GitHub Pages, su dirección IP se registra y se guarda por motivos de seguridad, tenga o no una sesión iniciada en GitHub. [CONFIRMAR: durante cuánto tiempo; la documentación de GitHub Pages no lo indica.]",
       ],
     },
     {
