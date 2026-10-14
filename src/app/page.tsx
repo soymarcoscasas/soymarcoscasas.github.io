@@ -1,5 +1,6 @@
 import { Sidebar } from "@/components/layout/Sidebar";
 import { About } from "@/components/sections/About";
+import { Projects } from "@/components/sections/Projects";
 import { RouteDivider } from "@/components/ui/RouteDivider";
 import { Section } from "@/components/ui/Section";
 
@@ -10,9 +11,7 @@ export default function Home() {
       <main id="contenido" className="pt-12 pb-24 lg:w-7/12 lg:py-24">
         <About />
         <RouteDivider />
-        <Section id="proyecto">
-          <div className="min-h-[50vh]" />
-        </Section>
+        <Projects />
         <RouteDivider />
         <Section id="experiencia">
           <div className="min-h-[50vh]" />

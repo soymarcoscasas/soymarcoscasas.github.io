@@ -52,8 +52,10 @@ export interface ProjectRole {
 }
 
 export interface ProjectRepo extends Link {
-  note?: string;
-  upstream?: Link;
+  fork?: {
+    of: Link;
+    note: string;
+  };
 }
 
 export interface Project {

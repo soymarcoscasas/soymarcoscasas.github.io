@@ -9,6 +9,7 @@
   --foreground: #1c2433;
   --muted: #5b6475;
   --accent: #14b8a6;
+  --on-accent: #0b1424;
   --accent-text: #0f766e;
   --accent-soft: #14b8a626;
   --spotlight: #14b8a617;
@@ -37,6 +38,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-spotlight: var(--spotlight);
