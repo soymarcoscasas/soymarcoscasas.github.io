@@ -30,7 +30,7 @@ export function Freelance() {
       )}
       <a
         href={`mailto:${profile.email}`}
-        className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-on-accent transition-colors duration-200 hover:bg-accent-text"
+        className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-on-accent transition-colors duration-200 hover:bg-accent-hover"
       >
         <Mail aria-hidden="true" className="size-4" />
         Hablemos de tu proyecto

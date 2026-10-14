@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
-import { CopyButton } from "@/components/ui/CopyButton";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Section } from "@/components/ui/Section";
 
@@ -13,19 +13,11 @@ const links = [
 export function Contact() {
   return (
     <Section id="contacto">
-      <p className="max-w-prose leading-relaxed text-muted">{profile.status}</p>
+      <p className="mb-8 max-w-prose leading-relaxed text-muted">{profile.status}</p>
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <a
-          href={`mailto:${profile.email}`}
-          className="text-xl font-semibold tracking-tight break-all text-foreground decoration-accent underline-offset-8 transition-colors duration-200 hover:text-accent-text hover:underline sm:text-3xl"
-        >
-          {profile.email}
-        </a>
-        <CopyButton value={profile.email} label="Copiar correo" />
-      </div>
+      <ContactForm />
 
-      <ul className="mt-8 flex flex-wrap gap-3">
+      <ul className="mt-10 flex flex-wrap gap-3">
         {links.map(({ label, href, icon: Icon }) => (
           <li key={label}>
             <ExternalLink

@@ -93,6 +93,22 @@ export interface Education {
   period: Period;
 }
 
+export interface PrivacyNoticeItem {
+  label: string;
+  text: string;
+}
+
+export interface PrivacySection {
+  title: string;
+  paragraphs: string[];
+}
+
+export interface Privacy {
+  notice: PrivacyNoticeItem[];
+  updated: string;
+  sections: PrivacySection[];
+}
+
 export interface FreelanceContent {
   intro: string;
   services: string[];

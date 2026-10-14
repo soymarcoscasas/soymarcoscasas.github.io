@@ -91,7 +91,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="mt-8 flex flex-wrap gap-3">
         <ExternalLink
           href={frontend.href}
-          className={cn(buttonBase, "bg-accent text-on-accent hover:bg-accent-text")}
+          className={cn(buttonBase, "bg-accent text-on-accent hover:bg-accent-hover")}
         >
           <GithubIcon className="size-4" />
           {frontend.label}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { ExternalLink } from "@/components/ui/ExternalLink";
@@ -10,16 +11,21 @@ export function Footer() {
       <p>
         © {year} {profile.name}
       </p>
-      <ExternalLink
-        href={profile.siteRepo}
-        className="group inline-flex items-center gap-1 transition-colors duration-200 hover:text-accent-text"
-      >
-        Código de esta web
-        <ArrowUpRight
-          aria-hidden="true"
-          className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
-      </ExternalLink>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link href="/privacidad" className="transition-colors duration-200 hover:text-accent-text">
+          Privacidad
+        </Link>
+        <ExternalLink
+          href={profile.siteRepo}
+          className="group inline-flex items-center gap-1 transition-colors duration-200 hover:text-accent-text"
+        >
+          Código de esta web
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </ExternalLink>
+      </div>
     </footer>
   );
 }
