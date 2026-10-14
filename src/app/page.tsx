@@ -1,5 +1,6 @@
 import { Sidebar } from "@/components/layout/Sidebar";
 import { About } from "@/components/sections/About";
+import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
@@ -19,9 +20,7 @@ export default function Home() {
         <RouteDivider />
         <Skills />
         <RouteDivider />
-        <Section id="formacion">
-          <div className="min-h-[50vh]" />
-        </Section>
+        <Education />
         <RouteDivider />
         <Section id="contacto">
           <div className="min-h-[50vh]" />
