@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Notas locales de trabajo (no se suben)
+CLAUDE.md
+AGENTS.md
+docs/
+.claude/
