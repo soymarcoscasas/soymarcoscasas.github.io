@@ -18,13 +18,12 @@ export const privacy: Privacy = {
       text: "Acceder, rectificar y suprimir tus datos, entre otros, como explico en la política de privacidad.",
     },
   ],
-  updated: "[CONFIRMAR: fecha de publicación]",
+  updated: "5 de diciembre de 2026",
   sections: [
     {
       title: "Responsable",
       paragraphs: [
         "Marcos Casas. Correo de contacto: soymarcoscasas@gmail.com.",
-        "[CONFIRMAR: si hay que añadir más datos de identificación, como NIF o dirección postal.]",
       ],
     },
     {
@@ -47,8 +46,8 @@ export const privacy: Privacy = {
     {
       title: "Cuánto tiempo se conservan",
       paragraphs: [
-        "Los mensajes llegan a mi correo y los conservo [CONFIRMAR: plazo de conservación].",
-        "Según su política de privacidad y su contrato de tratamiento de datos (ambos del 13 de julio de 2026), Web3Forms conserva los envíos un máximo de tres años, salvo que el plan aplique un plazo menor, y lo que se ve en su panel depende del plan. [CONFIRMAR: comprobar en el panel de Web3Forms si el plan gratuito guarda un historial de envíos y durante cuánto tiempo.]",
+        "Los mensajes llegan a mi correo y los conservo el tiempo necesario para responder y, como máximo, 12 meses.",
+        "Según su política de privacidad y su contrato de tratamiento de datos (ambos del 13 de julio de 2026), Web3Forms conserva los envíos un máximo de tres años, salvo que el plan aplique un plazo menor, y lo que se ve en su panel depende del plan.",
       ],
     },
     {
@@ -57,7 +56,7 @@ export const privacy: Privacy = {
         "Web3Forms es un servicio de Web3Creative, que opera desde la India. Recibe tu mensaje y lo reenvía a mi correo como encargado del tratamiento, según su contrato de tratamiento de datos.",
         "Para ello usa estos proveedores: Amazon Web Services (alojamiento, base de datos y envío de correo, en las regiones que configura), Cloudflare (red de distribución global), Hetzner (Alemania y Finlandia), CleanTalk y Akismet (filtro de spam, Estados Unidos y global) y Microsoft Clarity (Estados Unidos y global). Según Web3Forms, Clarity solo funciona dentro de su panel de control, para quien tiene sesión iniciada, y no en su web pública; registra interacciones como clics y desplazamientos y puede capturar lo que se ve en pantalla.",
         "Las transferencias de datos desde el Espacio Económico Europeo se hacen con las cláusulas contractuales tipo de la Comisión Europea (Decisión (UE) 2021/914), incluidas en ese contrato.",
-        "Mi correo de destino es una cuenta de Gmail. Según la política de privacidad de Google, el responsable de los datos de sus servicios para los usuarios del Espacio Económico Europeo es Google Ireland Limited. Para las transferencias fuera del Espacio Económico Europeo, Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU. y usa cláusulas contractuales tipo cuando no hay otra garantía aplicable. [CONFIRMAR: si basta con esta descripción del uso de Gmail.]",
+        "Mi correo de destino es una cuenta de Gmail. Según la política de privacidad de Google, el responsable de los datos de sus servicios para los usuarios del Espacio Económico Europeo es Google Ireland Limited. Para las transferencias fuera del Espacio Económico Europeo, Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU. y usa cláusulas contractuales tipo cuando no hay otra garantía aplicable.",
       ],
     },
     {
@@ -67,13 +66,13 @@ export const privacy: Privacy = {
         "Según su política de privacidad, hCaptcha recoge datos como la dirección IP, el tipo de navegador y de dispositivo, el sistema operativo, la fecha y hora, y datos de interacción como movimientos del ratón, desplazamientos, pulsaciones de teclas y toques. Según su página sobre el RGPD, no conserva datos personales a largo plazo y guarda registros limitados, sobre todo direcciones IP, durante un tiempo limitado en centros de datos de Europa y, si procede, de Estados Unidos.",
         "hCaptcha puede instalar estas cookies técnicas en su propio dominio: hmt_id (estadísticas técnicas anónimas y accesibilidad, hasta 30 días); INGRESSCOOKIE, __cfduid, __cflb, session y sessionid (reparto de carga, hasta 30 días); hc_accessibility (solo para usuarios de su programa de accesibilidad, hasta 30 días), y __cf_bm (seguridad, hasta 1 día). hCaptcha considera que son cookies exentas de consentimiento según el RGPD.",
         "Para las transferencias desde el Espacio Económico Europeo, hCaptcha usa cláusulas contractuales tipo y está adherida al Marco de Privacidad de Datos UE-EE. UU.",
-        "Este formulario usa la clave pública compartida que Web3Forms ofrece en su plan gratuito, así que hCaptcha presta el servicio a Web3Forms. [CONFIRMAR: la lista de subencargados del contrato de tratamiento de datos de Web3Forms no incluye a hCaptcha; aclarar con Web3Forms cómo se regula esta relación.]",
+        "Este formulario usa la clave pública compartida que Web3Forms ofrece en su plan gratuito, así que hCaptcha presta el servicio a Web3Forms. Puedes consultar la política de privacidad de hCaptcha en https://www.hcaptcha.com/privacy.",
       ],
     },
     {
       title: "Alojamiento de la web",
       paragraphs: [
-        "Esta web está alojada en GitHub Pages, un servicio de GitHub. Según la documentación de GitHub, cuando alguien visita un sitio de GitHub Pages, su dirección IP se registra y se guarda por motivos de seguridad, tenga o no una sesión iniciada en GitHub. [CONFIRMAR: durante cuánto tiempo; la documentación de GitHub Pages no lo indica.]",
+        "Esta web está alojada en GitHub Pages, un servicio de GitHub. Según la documentación de GitHub, cuando alguien visita un sitio de GitHub Pages, su dirección IP se registra y se guarda por motivos de seguridad, tenga o no una sesión iniciada en GitHub. La documentación de GitHub Pages no indica durante cuánto tiempo.",
       ],
     },
     {
