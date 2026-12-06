@@ -17,22 +17,53 @@ export interface Screenshot extends ImageAsset {
 export interface Profile {
   name: string;
   headline: string;
-  tagline: string;
+  photo: ImageAsset;
+  cv: { href: string; fileName: string };
   status: string;
   about: string[];
   email: string;
   github: string;
+  githubUser: string;
   linkedin: string;
+  linkedinUser: string;
   siteRepo: string;
+}
+
+export type TechLogo =
+  | "nextjs"
+  | "react"
+  | "typescript"
+  | "javascript"
+  | "html"
+  | "tailwind"
+  | "tanstack-query"
+  | "cookie"
+  | "sse"
+  | "java"
+  | "php"
+  | "mysql"
+  | "wordpress"
+  | "shopify"
+  | "docker"
+  | "ai"
+  | "git"
+  | "github"
+  | "npm"
+  | "go"
+  | "aws";
+
+export interface Skill {
+  name: string;
+  logo: TechLogo;
+  url?: string;
 }
 
 export interface SkillGroup {
   title: string;
-  items: string[];
+  items: Skill[];
 }
 
-export interface BasicSkill {
-  name: string;
+export interface BasicSkill extends Skill {
   note?: string;
 }
 
@@ -92,7 +123,8 @@ export interface Experience {
 
 export interface Education {
   title: string;
-  center: string;
+  status?: string;
+  center?: string;
   place?: string;
   period: Period;
 }

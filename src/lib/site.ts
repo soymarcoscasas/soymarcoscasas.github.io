@@ -3,9 +3,9 @@ import { profile } from "@/content/profile";
 
 export const siteUrl = "https://soymarcoscasas.github.io";
 
-export const siteTitle = `${profile.name} · Desarrollador web`;
+export const siteTitle = `${profile.name} · ${profile.headline}`;
 
-export const siteDescription = `${profile.headline}. ${profile.tagline}`;
+export const siteDescription = profile.about[0];
 
 // Deben coincidir con --background en src/app/globals.css (claro y oscuro).
 export const themeColors = { light: "#faf7f2", dark: "#0b1424" } as const;

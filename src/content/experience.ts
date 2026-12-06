@@ -19,6 +19,6 @@ export const experience: Experience[] = [
     highlights: [
       "Diseño de contenido visual y piezas publicitarias para los canales sociales de la marca, orientadas a promocionarla y darle visibilidad.",
     ],
-    tech: [],
+    tech: ["Blender", "Figma", "HTML", "CSS"],
   },
 ];

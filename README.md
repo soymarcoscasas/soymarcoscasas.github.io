@@ -18,9 +18,13 @@ El formulario envía los mensajes con [Web3Forms](https://web3forms.com). La cla
 
 1. Copia `.env.example` como `.env.local` (git lo ignora).
 2. Pon tu clave en `NEXT_PUBLIC_WEB3FORMS_KEY=`.
-3. Reinicia `npm run dev`.
+3. Vuelve a ejecutar `npm run build`.
 
-Sin clave, `npm run dev` simula el envío (aparece un aviso de «Modo prueba») y un build de producción muestra un error al enviar, sin hacer ninguna petición. La clave se incluye en el JavaScript público al compilar; Web3Forms la considera pública.
+`npm run dev` siempre simula el envío (aparece un aviso de «Modo prueba»), porque Web3Forms no puede validar la clave de prueba de hCaptcha. Los envíos reales solo se prueban en la web publicada. Un build de producción sin clave muestra un error al enviar, sin hacer ninguna petición. La clave se incluye en el JavaScript público al compilar; Web3Forms la considera pública.
+
+## Logos de tecnologías
+
+Los logos de «Con qué trabajo» salen de [devicon](https://github.com/devicons/devicon) (licencia MIT) y se incrustan al compilar. Las marcas pertenecen a sus propietarios.
 
 ## Imágenes
 
@@ -32,4 +36,4 @@ npm run build && npm run og   # imagen para compartir public/images/og.png (1200
 ```
 
 - `images` usa `sharp`, que ya instala Next.js: no hay que añadir nada.
-- `og` necesita Google Chrome instalado (o su ruta en la variable `CHROME_PATH`) y Node.js 22.18 o superior. Toma el nombre, el titular y la frase de `src/content/profile.ts`, así que conviene volver a ejecutarlo si cambian.
+- `og` necesita Google Chrome instalado (o su ruta en la variable `CHROME_PATH`) y Node.js 22.18 o superior. Toma el nombre y el titular de `src/content/profile.ts`, así que conviene volver a ejecutarlo si cambian.

@@ -11,8 +11,7 @@ export function Education() {
             <div>
               <h3 className="leading-snug font-semibold text-foreground">{study.title}</h3>
               <p className="text-muted">
-                {study.center}
-                {study.place && `, ${study.place}`}
+                {[study.status, study.center, study.place].filter(Boolean).join(", ")}
               </p>
             </div>
           </li>

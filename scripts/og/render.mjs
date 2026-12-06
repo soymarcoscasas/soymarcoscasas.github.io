@@ -49,8 +49,7 @@ const page = fs
   .replace("__CSS__", css)
   .replace("__HOST__", escape(new URL(canonical).host))
   .replace("__NAME__", escape(profile.name))
-  .replace("__HEADLINE__", escape(profile.headline))
-  .replace("__TAGLINE__", escape(profile.tagline));
+  .replace("__HEADLINE__", escape(profile.headline));
 
 const types = { ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2" };
 const server = http.createServer((request, response) => {
