@@ -1,24 +1,30 @@
 @import "tailwindcss";
 
+/* Claro: rosa suave, sin blanco puro. Oscuro: azul marino y turquesa. */
 :root {
-  color-scheme: light dark;
-  --background: #faf7f2;
-  --surface: #fffdf9;
-  --line: #e4ddd1;
-  --route: #a8a196;
-  --foreground: #1c2433;
-  --muted: #5b6475;
-  --accent: #14b8a6;
-  --on-accent: #0b1424;
-  --accent-hover: #2dd4bf;
-  --accent-text: #0f766e;
-  --accent-soft: #14b8a626;
-  --spotlight: #14b8a617;
-  --error: #b42318;
+  color-scheme: light;
+  --background: #fdf4f1;
+  --surface: #f8cdd5;
+  --line: #ebbac4;
+  --route: #b98a94;
+  --foreground: #2b2628;
+  --muted: #514749;
+  --accent: #b0506a;
+  --on-accent: #2b2628;
+  --button: #f8cdd5;
+  --button-hover: #f3b6c3;
+  --accent-text: #8a2c48;
+  --accent-soft: #f5c1cc;
+  --spotlight: #f8cdd566;
+  --error: #9f1c14;
+  --show-sun: none;
+  --show-moon: block;
 }
 
+/* Sin elección guardada manda el sistema. El bloque oscuro está dos veces: deben coincidir. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --background: #0b1424;
     --surface: #12203a;
     --line: #1f2f4d;
@@ -26,11 +32,36 @@
     --foreground: #e2e8f0;
     --muted: #94a3b8;
     --accent: #14b8a6;
+    --on-accent: #0b1424;
+    --button: #14b8a6;
+    --button-hover: #2dd4bf;
     --accent-text: #2dd4bf;
     --accent-soft: #14b8a633;
     --spotlight: #14b8a614;
     --error: #fca5a5;
+    --show-sun: block;
+    --show-moon: none;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b1424;
+  --surface: #12203a;
+  --line: #1f2f4d;
+  --route: #3b5075;
+  --foreground: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #14b8a6;
+  --on-accent: #0b1424;
+  --button: #14b8a6;
+  --button-hover: #2dd4bf;
+  --accent-text: #2dd4bf;
+  --accent-soft: #14b8a633;
+  --spotlight: #14b8a614;
+  --error: #fca5a5;
+  --show-sun: block;
+  --show-moon: none;
 }
 
 @theme inline {
@@ -42,7 +73,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
-  --color-accent-hover: var(--accent-hover);
+  --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-spotlight: var(--spotlight);
@@ -54,6 +86,25 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* La clase solo está puesta mientras se cambia de tema con el botón. */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition:
+      background-color 250ms,
+      color 250ms,
+      border-color 250ms,
+      box-shadow 250ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition * {
+    transition: none !important;
   }
 }
 

@@ -308,7 +308,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-on-accent transition-colors duration-200 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md bg-button px-5 py-2.5 text-sm font-medium text-on-accent transition-colors duration-200 hover:bg-button-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {sending ? "Enviando…" : "Enviar mensaje"}
         </button>

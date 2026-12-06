@@ -8,7 +8,7 @@ export const siteTitle = `${profile.name} · ${profile.headline}`;
 export const siteDescription = profile.about[0];
 
 // Deben coincidir con --background en src/app/globals.css (claro y oscuro).
-export const themeColors = { light: "#faf7f2", dark: "#0b1424" } as const;
+export const themeColors = { light: "#fdf4f1", dark: "#0b1424" } as const;
 
 export const ogImage = {
   url: "/images/og.png",
