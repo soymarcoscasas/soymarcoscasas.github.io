@@ -10,7 +10,7 @@ export const profile: Profile = {
     height: 256,
   },
   cv: { href: "/cv/CV_Marcos_Casas.pdf", fileName: "CV_Marcos_Casas.pdf" },
-  status: "Busco trabajo como desarrollador Full Stack.",
+  status: "Disponible para incorporarme como desarrollador Full Stack. Si crees que encajo en tu equipo, escríbeme.",
   about: [
     "Soy desarrollador Full Stack, titulado como Técnico Superior en Desarrollo de Aplicaciones Web, y ahora estoy cursando Desarrollo de Aplicaciones Multiplataforma.",
     "Me gusta entender cómo funciona una aplicación de principio a fin, desde lo que ve quien la usa hasta los datos que hay detrás. Disfruto aprendiendo tecnologías nuevas y volviendo sobre las que ya conozco para hacerlo cada vez mejor.",
