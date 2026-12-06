@@ -318,7 +318,8 @@ export function ContactForm() {
         {sending && <p className="text-muted">Enviando el mensaje…</p>}
         {status === "success" && (
           <p className="rounded-md border border-accent/40 bg-accent-soft px-3 py-2 text-foreground">
-            Mensaje enviado. Gracias por escribir.
+            Mensaje enviado :D Gracias por escribirme. Te responderé lo antes posible (normalmente en uno o
+            dos días).
           </p>
         )}
       </div>
