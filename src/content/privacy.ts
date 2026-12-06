@@ -18,7 +18,7 @@ export const privacy: Privacy = {
       text: "Acceder, rectificar y suprimir tus datos, entre otros, como explico en la política de privacidad.",
     },
   ],
-  updated: "5 de diciembre de 2026",
+  updated: "6 de diciembre de 2026",
   sections: [
     {
       title: "Responsable",
@@ -79,6 +79,7 @@ export const privacy: Privacy = {
       title: "Cookies",
       paragraphs: [
         "Esta web no instala cookies propias ni usa herramientas de analítica o rastreo. Solo si marcas la casilla del formulario, hCaptcha puede instalar las cookies técnicas descritas en «Verificación antispam (hCaptcha)».",
+        "Si cambias entre el modo claro y el oscuro con el botón de la web, tu elección se guarda en el almacenamiento local de tu navegador (localStorage), con el nombre «tema». No es una cookie, solo indica si prefieres el modo claro o el oscuro y la web no la envía a ningún servidor. Puedes borrarla eliminando los datos de este sitio en tu navegador.",
       ],
     },
     {
