@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils";
 const ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const IS_DEV = process.env.NODE_ENV === "development";
-const SIMULATE = IS_DEV && !ACCESS_KEY;
+// En desarrollo no se envía nada: Web3Forms rechaza los tokens de la clave de prueba de hCaptcha.
+const SIMULATE = IS_DEV;
 
 // hCaptcha no admite localhost: en desarrollo se usa su clave de prueba oficial, que valida sin preguntar.
 // En producción, la clave pública compartida que Web3Forms indica para su plan gratuito.
@@ -130,11 +131,12 @@ export function ContactForm() {
     try {
       await send(values, captchaToken);
       setValues(EMPTY);
-      setSubmitted(false);
       setStatus("success");
     } catch {
       setStatus("error");
     } finally {
+      // El token es de un solo uso. Sin "enviado" pendiente, su ausencia no se marca como error.
+      setSubmitted(false);
       resetCaptcha();
     }
   };
@@ -152,7 +154,7 @@ export function ContactForm() {
     <form noValidate onSubmit={handleSubmit} className="max-w-prose">
       {SIMULATE && (
         <p className="mb-6 rounded-md border border-dashed border-route px-3 py-2 font-mono text-xs leading-relaxed text-muted">
-          Modo prueba (solo con npm run dev y sin clave): el envío se simula y no sale nada, y
+          Modo prueba (solo con npm run dev): el envío se simula y no sale nada, y
           hCaptcha usa su clave de prueba, que valida sin preguntar. Escribe #error en el mensaje
           para probar el estado de error.
         </p>
@@ -323,7 +325,8 @@ export function ContactForm() {
       <div role="alert" className="text-sm">
         {status === "error" && (
           <p className="mt-2 rounded-md border border-error/50 px-3 py-2 text-foreground">
-            No se ha podido enviar el mensaje. Inténtalo de nuevo más tarde o escríbeme por{" "}
+            No se ha podido enviar el mensaje. Vuelve a marcar «Soy humano» para reintentarlo o
+            escríbeme por{" "}
             <ExternalLink href={profile.linkedin} className="text-accent-text underline underline-offset-4">
               LinkedIn
             </ExternalLink>
