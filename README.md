@@ -1,6 +1,8 @@
 # soymarcoscasas.github.io
 
-Portfolio de Marcos Casas, desarrollador web. Next.js 16 con exportación estática, React 19, TypeScript y Tailwind CSS 4.
+Portfolio de Marcos Casas, desarrollador Full Stack: **[soymarcoscasas.github.io](https://soymarcoscasas.github.io)**
+
+Hecho con Next.js 16 (exportación estática), React 19, TypeScript y Tailwind CSS 4. Se publica en GitHub Pages automáticamente con GitHub Actions en cada push a `main`.
 
 ## Ejecutarlo en local
 
@@ -37,3 +39,7 @@ npm run build && npm run og   # imagen para compartir public/images/og.png (1200
 
 - `images` usa `sharp`, que ya instala Next.js: no hay que añadir nada.
 - `og` necesita Google Chrome instalado (o su ruta en la variable `CHROME_PATH`) y Node.js 22.18 o superior. Toma el nombre y el titular de `src/content/profile.ts`, así que conviene volver a ejecutarlo si cambian.
+
+## Publicación
+
+El workflow `.github/workflows/deploy.yml` compila la web y la publica en GitHub Pages en cada push a `main`. Necesita el secreto `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions); si falta, el workflow se detiene sin publicar.
